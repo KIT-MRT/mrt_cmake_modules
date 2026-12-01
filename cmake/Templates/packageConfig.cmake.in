@@ -32,7 +32,11 @@ macro(_init_package_dependencies)
     set(@PROJECT_NAME@AutoDeps_NO_CATKIN_EXPORT TRUE) # disable variable export because catkin is not listening here
     if(NOT mrt_cmake_modules_FOUND)
         # We need the mrt_cmake_modules because they provide extra CMake Modules for finding thirdparty stuff
+        # mrt_cmake_modules sets CMAKE_NO_SYSTEM_FROM_IMPORTED for its own packages. Keep it out of the consumer.
+        set(_@PROJECT_NAME@_NO_SYSTEM_FROM_IMPORTED "${CMAKE_NO_SYSTEM_FROM_IMPORTED}")
         find_package(mrt_cmake_modules REQUIRED)
+        set(CMAKE_NO_SYSTEM_FROM_IMPORTED "${_@PROJECT_NAME@_NO_SYSTEM_FROM_IMPORTED}")
+        unset(_@PROJECT_NAME@_NO_SYSTEM_FROM_IMPORTED)
     endif()
     find_package(@PROJECT_NAME@AutoDeps REQUIRED
         COMPONENTS ${_@PROJECT_NAME@_EXPORT_PACKAGES_}
