@@ -2,6 +2,18 @@
 Changelog for package mrt_cmake_modules
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Set the build type explicitly in ``package.xml`` to support ROS 1 and ROS 2 (`#49 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/49>`_)
+* fix(packageConfig): keep ``CMAKE_MODULE_PATH`` of the consumer (`#47 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/47>`_)
+  The generated package config no longer leaves the Modules folder of mrt_cmake_modules in the ``CMAKE_MODULE_PATH`` of the consumer.
+  A consumer that used a find module of mrt_cmake_modules without ``find_package(mrt_cmake_modules)`` must now call ``find_package(mrt_cmake_modules)`` before it finds any package that mrt_cmake_modules generated (for example lanelet2_core).
+* fix(packageConfig): keep ``CMAKE_NO_SYSTEM_FROM_IMPORTED`` of the consumer (`#46 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/46>`_)
+* Build with Boost 1.89 and CMake 4 (`#45 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/45>`_)
+  Do not look up Boost.System (header-only since 1.69, stub library removed in 1.89) and require CMake 3.10.
+* Add pio as maintainer (`#48 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/48>`_)
+* Contributors: Ahmed Adel Wafdy, Kevin Rösch, Mete Fatih Cırıt
+
 1.0.11 (2024-09-20)
 -------------------
 * Merge pull request #38 from nobleo/fix/find-flann-cmake-module
