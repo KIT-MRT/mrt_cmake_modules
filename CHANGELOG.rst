@@ -2,8 +2,8 @@
 Changelog for package mrt_cmake_modules
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.12 (2026-12-14)
+-------------------
 * Set the build type explicitly in ``package.xml`` to support ROS 1 and ROS 2 (`#49 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/49>`_)
 * fix(packageConfig): keep ``CMAKE_MODULE_PATH`` of the consumer (`#47 <https://github.com/KIT-MRT/mrt_cmake_modules/issues/47>`_)
   The generated package config no longer leaves the Modules folder of mrt_cmake_modules in the ``CMAKE_MODULE_PATH`` of the consumer.
