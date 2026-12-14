@@ -30,6 +30,11 @@ macro(_init_package_dependencies)
 
     set(@PROJECT_NAME@AutoDeps_PREFIX "@PROJECT_NAME@")
     set(@PROJECT_NAME@AutoDeps_NO_CATKIN_EXPORT TRUE) # disable variable export because catkin is not listening here
+    # The find modules of mrt_cmake_modules are needed for the dependencies below, not by the consumer.
+    set(_@PROJECT_NAME@_MODULE_PATH "${CMAKE_MODULE_PATH}")
+    if(mrt_cmake_modules_FOUND)
+        list(APPEND CMAKE_MODULE_PATH "${MRT_CMAKE_MODULES_CMAKE_PATH}/Modules")
+    endif()
     if(NOT mrt_cmake_modules_FOUND)
         # We need the mrt_cmake_modules because they provide extra CMake Modules for finding thirdparty stuff
         find_package(mrt_cmake_modules REQUIRED)
@@ -41,6 +46,8 @@ macro(_init_package_dependencies)
     if(NOT OpenMP_FOUND)
         find_package(OpenMP) # openmp is by default always a dependency
     endif()
+    set(CMAKE_MODULE_PATH "${_@PROJECT_NAME@_MODULE_PATH}")
+    unset(_@PROJECT_NAME@_MODULE_PATH)
     unset(@PROJECT_NAME@AutoDeps_PREFIX)
     unset(@PROJECT_NAME@AutoDeps_NO_CATKIN_EXPORT)
 endmacro()
