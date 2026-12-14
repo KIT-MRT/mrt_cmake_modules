@@ -4,6 +4,7 @@
   <description>CMake Functions and Modules for automating CMake</description>
 
   <license>BSD</license>
+  <maintainer email="piotr.spieker@kit.edu">Piotr Spieker</maintainer>
   <maintainer email="kevin.roesch@kit.edu">Kevin Rösch</maintainer>
   <maintainer email="fabian.poggenhans@partner.kit.edu">Fabian Poggenhans</maintainer>
   <author email="fabian.poggenhans@partner.kit.edu">Fabian Poggenhans</author>
